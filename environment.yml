@@ -1,0 +1,8 @@
+name: AdventOfCode2026
+channels:
+  - conda-forge
+dependencies:
+  - conda-forge::numexpr
+  - pip
+  - python
+  - numpy
