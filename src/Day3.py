@@ -14,7 +14,6 @@ def part_1():
                 else:
                     if (tree_corner_test_x, tree_y + tree_x_dist) in tree_coords and (tree_corner_test_x + tree_x_dist, tree_y + tree_x_dist) in tree_coords:
                         num_tree_squares += 1
-                        print(f"{(tree_corner_test_x, tree_y), (tree_x, tree_y), (tree_corner_test_x, tree_y + tree_x_dist)}, {(tree_corner_test_x + tree_x_dist, tree_y + tree_x_dist)}")
     print(f"{num_tree_squares=}")
 
 
@@ -23,6 +22,8 @@ def part_2():
     found_squares = []
     for corner_tree in tree_coords:
         for tree_number in range(len(tree_coords)):
+            if tree_coords[tree_number][0] < corner_tree[0]:
+                continue
             x_dist, y_dist = tuple(map(lambda i, j: i - j, tree_coords[tree_number], corner_tree))
             corner_2 = (tree_coords[tree_number][0], tree_coords[tree_number][1])
             if (x_dist <= 0 and y_dist <= 0):
